@@ -20,6 +20,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.core.content.FileProvider
 import androidx.core.content.edit
+import androidx.core.net.toUri
 import java.io.File
 import java.io.IOException
 
@@ -50,6 +51,7 @@ class MainActivity : ComponentActivity() {
                 },
                 onPinText = ::pinText,
                 onTakePhoto = ::takePhoto,
+                onOpenProject = ::openProject,
                 offerOriginal = cropFallbackPath != null,
                 onOriginalDecision = ::onOriginalDecision,
             )
@@ -69,6 +71,11 @@ class MainActivity : ComponentActivity() {
             putExtra(Intent.EXTRA_TEXT, text)
         },
     )
+
+    private fun openProject() {
+        val intent = Intent(Intent.ACTION_VIEW, getString(R.string.project_url).toUri())
+        if (!launchExternal { startActivity(intent) }) showMessage(R.string.project_open_error)
+    }
 
     private fun takePhoto() {
         if (capturePath != null) return

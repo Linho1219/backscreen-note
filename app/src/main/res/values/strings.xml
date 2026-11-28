@@ -10,6 +10,10 @@
     <string name="pin">贴背屏</string>
     <string name="crop_after_capture">拍照后裁剪</string>
     <string name="crop_after_capture_summary">关闭后，拍照确认将直接贴背屏</string>
+    <string name="about">关于</string>
+    <string name="project_address">项目地址</string>
+    <string name="project_url" translatable="false">https://github.com/Linho1219/backscreen-note</string>
+    <string name="project_open_error">无法打开项目链接</string>
     <string name="pin_unavailable">此设备暂时无法打开「贴背屏」</string>
     <string name="camera_unavailable">无法打开系统相机</string>
     <string name="photo_error">无法读取照片，请重新拍摄</string>

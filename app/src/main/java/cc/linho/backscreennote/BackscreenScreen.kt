@@ -55,6 +55,7 @@ import top.yukonga.miuix.kmp.basic.Card
 import top.yukonga.miuix.kmp.basic.CardDefaults
 import top.yukonga.miuix.kmp.basic.Icon
 import top.yukonga.miuix.kmp.basic.Scaffold
+import top.yukonga.miuix.kmp.basic.SmallTitle
 import top.yukonga.miuix.kmp.basic.Switch
 import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.basic.TextButton
@@ -75,6 +76,7 @@ internal fun BackscreenScreen(
     onCropEnabledChange: (Boolean) -> Unit,
     onPinText: (String) -> Boolean,
     onTakePhoto: () -> Unit,
+    onOpenProject: () -> Unit,
     offerOriginal: Boolean,
     onOriginalDecision: (Boolean) -> Unit,
 ) {
@@ -92,6 +94,7 @@ internal fun BackscreenScreen(
             onCropEnabledChange = onCropEnabledChange,
             onWrite = { writing = true },
             onTakePhoto = onTakePhoto,
+            onOpenProject = onOpenProject,
         ) {
             WriteSheet(
                 show = writing,
@@ -122,6 +125,7 @@ private fun BackscreenPages(
     onCropEnabledChange: (Boolean) -> Unit,
     onWrite: () -> Unit,
     onTakePhoto: () -> Unit,
+    onOpenProject: () -> Unit,
     overlay: @Composable () -> Unit,
 ) {
     val backdrop = rememberLayerBackdrop()
@@ -173,6 +177,7 @@ private fun BackscreenPages(
                     ) {
                         if (showSettings) {
                             CropPreference(cropEnabled, onCropEnabledChange)
+                            AboutSection(onOpenProject)
                         } else {
                             HomeAction(R.string.write_text, R.drawable.ic_text, onWrite)
                             HomeAction(R.string.take_photo, R.drawable.ic_camera, onTakePhoto)
@@ -256,6 +261,42 @@ private fun CropPreference(checked: Boolean, onCheckedChange: (Boolean) -> Unit)
                 onCheckedChange = onCheckedChange,
                 modifier = Modifier.clearAndSetSemantics {},
             )
+        }
+    }
+}
+
+@Composable
+private fun AboutSection(onOpenProject: () -> Unit) {
+    val colors = MiuixTheme.colorScheme
+    Column {
+        SmallTitle(stringResource(R.string.about), Modifier.semantics { heading() })
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            cornerRadius = 22.dp,
+            colors = CardDefaults.defaultColors(color = colors.surfaceContainer),
+            pressFeedbackType = PressFeedbackType.Sink,
+            onClick = onOpenProject,
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 20.dp),
+                horizontalArrangement = Arrangement.spacedBy(16.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text(stringResource(R.string.project_address), style = MiuixTheme.textStyles.headline1)
+                    Text(
+                        text = stringResource(R.string.project_url),
+                        style = MiuixTheme.textStyles.body2,
+                        color = colors.onSurfaceVariantSummary,
+                    )
+                }
+                Icon(
+                    imageVector = ImageVector.vectorResource(R.drawable.ic_chevron),
+                    contentDescription = null,
+                    modifier = Modifier.size(20.dp),
+                    tint = colors.onSurfaceVariantSummary,
+                )
+            }
         }
     }
 }
