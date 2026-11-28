@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">背屏便签</string>
+    <string name="home">主页</string>
+    <string name="settings">设置</string>
+    <string name="write_text">写文字</string>
+    <string name="take_photo">拍照片</string>
+    <string name="text_hint">输入要贴到背屏的文字</string>
+    <string name="cancel">取消</string>
+    <string name="pin">贴背屏</string>
+    <string name="crop_after_capture">拍照后裁剪</string>
+    <string name="crop_after_capture_summary">关闭后，拍照确认将直接贴背屏</string>
+    <string name="pin_unavailable">此设备暂时无法打开「贴背屏」</string>
+    <string name="camera_unavailable">无法打开系统相机</string>
+    <string name="photo_error">无法读取照片，请重新拍摄</string>
+    <string name="photo_create_error">无法准备照片文件，请检查可用存储空间</string>
+    <string name="crop_unavailable">无法裁剪照片</string>
+    <string name="crop_unavailable_summary">可以将刚拍的原图贴到背屏。</string>
+    <string name="pin_original">贴原图</string>
+</resources>
